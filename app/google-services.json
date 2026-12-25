@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "946654029774",
+    "project_id": "borrowbuddy-f51fe",
+    "storage_bucket": "borrowbuddy-f51fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:946654029774:android:d9c568ecff873c3c84ed9f",
+        "android_client_info": {
+          "package_name": "com.borrowbuddy.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFoQnHM4UiZXDkCgOjlHrOnM3ioQjwJc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BorrowBuddy</string>
+    <string name="tagline">Borrow and lend inside your college</string>
+    <string name="logo_description">BorrowBuddy logo</string>
+
+    <string name="email">College email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="full_name">Full name</string>
+    <string name="student_id">Student ID</string>
+    <string name="department">Department</string>
+
+    <string name="login">Login</string>
+    <string name="go_to_sign_up">No account? Sign up</string>
+    <string name="sign_up_title">Create your account</string>
+    <string name="create_account">Create Account</string>
+    <string name="go_to_login">Already have an account? Login</string>
+    <string name="logout">Logout</string>
+
+    <string name="error_required">This field is required</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_domain">Use your college email (@%1$s)</string>
+    <string name="error_password_short">Use at least 6 characters</string>
+    <string name="error_password_match">Passwords do not match</string>
+
+    <string name="error_wrong_login">Wrong email or password</string>
+    <string name="error_email_used">This email already has an account. Please log in.</string>
+    <string name="error_weak_password">Password is too weak. Try a longer one.</string>
+    <string name="error_network">No connection. Check your internet and try again.</string>
+    <string name="error_too_many">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="error_unknown">Something went wrong: %1$s</string>
+    <string name="error_profile_save">Your profile could not be saved, so the account was removed. Please try again.\nReason: %1$s</string>
+    <string name="error_profile_cleanup">Your profile could not be saved, and the half-made account could not be removed. Delete it in Firebase Authentication, then try again.\nReason: %1$s</string>
+    <string name="error_firebase_missing">Firebase is not set up yet. Add google-services.json to the app folder, then run again.</string>
+
+    <string name="account_created">Account created</string>
+    <string name="home_loading">Loading your profile…</string>
+    <string name="home_welcome">Welcome, %1$s</string>
+    <string name="home_profile_missing">You are logged in, but no profile was found for this account.</string>
+    <string name="home_profile_error">You are logged in, but the profile could not be loaded: %1$s</string>
+</resources>
