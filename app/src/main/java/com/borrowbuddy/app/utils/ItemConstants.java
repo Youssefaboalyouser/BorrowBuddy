@@ -2,11 +2,13 @@ package com.borrowbuddy.app.utils;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 
 import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.widget.ImageViewCompat;
 
 import com.borrowbuddy.app.R;
@@ -163,8 +165,11 @@ public final class ItemConstants {
         int fg = ContextCompat.getColor(context, getCategoryFgColorRes(category));
         int bg = ContextCompat.getColor(context, getCategoryBgColorRes(category));
         ImageViewCompat.setImageTintList(imageView, ColorStateList.valueOf(fg));
-        if (imageView.getBackground() != null) {
-            imageView.getBackground().mutate().setTint(bg);
+        Drawable background = imageView.getBackground();
+        if (background != null) {
+            Drawable mutated = DrawableCompat.wrap(background.mutate());
+            DrawableCompat.setTint(mutated, bg);
+            imageView.setBackground(mutated);
         } else {
             imageView.setBackgroundColor(bg);
         }

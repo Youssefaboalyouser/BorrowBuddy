@@ -166,8 +166,13 @@ public class ItemRepository {
             callback.onError("Not signed in");
             return;
         }
-        // Always enforce ownerId and createdAt from trusted local state / current time.
+        // Always enforce ownerId, non-null string fields, and createdAt from trusted local state.
         item.setItemId(null);
+        item.setName(ItemConstants.safeText(item.getName()));
+        item.setDescription(ItemConstants.safeText(item.getDescription()));
+        item.setCategory(ItemConstants.safeText(item.getCategory()));
+        item.setCondition(ItemConstants.safeText(item.getCondition()));
+        item.setImageUrl(ItemConstants.safeText(item.getImageUrl()));
         item.setOwnerId(currentUid);
         if (item.getAvailability() == null || item.getAvailability().trim().isEmpty()) {
             item.setAvailability(ItemConstants.AVAILABILITY_AVAILABLE);
@@ -202,11 +207,11 @@ public class ItemRepository {
         }
         verifyOwnership(itemId, currentUid, () -> {
             Map<String, Object> updates = new HashMap<>();
-            updates.put("name", name);
-            updates.put("description", description);
-            updates.put("category", category);
-            updates.put("condition", condition);
-            updates.put("imageUrl", imageUrl);
+            updates.put("name", ItemConstants.safeText(name));
+            updates.put("description", ItemConstants.safeText(description));
+            updates.put("category", ItemConstants.safeText(category));
+            updates.put("condition", ItemConstants.safeText(condition));
+            updates.put("imageUrl", ItemConstants.safeText(imageUrl));
             updates.put("availability", availability);
 
             db.collection(Constants.ITEMS)

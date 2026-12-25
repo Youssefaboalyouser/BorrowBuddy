@@ -25,6 +25,8 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import java.util.Locale;
+
 /**
  * Creates a new item listing, or edits an existing item when launched with EXTRA_ITEM_ID.
  * Enforces ownership in edit mode so users cannot edit another student's items.
@@ -358,7 +360,8 @@ public class AddItemActivity extends AppCompatActivity {
     }
 
     private boolean isValidHttpUrl(String url) {
-        boolean hasScheme = url.startsWith("http://") || url.startsWith("https://");
+        String lower = url.toLowerCase(Locale.ROOT);
+        boolean hasScheme = lower.startsWith("http://") || lower.startsWith("https://");
         return hasScheme && Patterns.WEB_URL.matcher(url).matches();
     }
 }

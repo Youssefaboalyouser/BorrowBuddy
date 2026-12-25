@@ -1,12 +1,18 @@
 package com.borrowbuddy.app.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -35,9 +41,12 @@ import java.util.List;
 /** Browse screen with live search and fixed-category filtering over available items. */
 public class BrowseItemsActivity extends AppCompatActivity {
 
+    private static final String STATE_SELECTED_CATEGORY = "selectedCategory";
+
     private ItemRepository repository;
     private ItemAdapter adapter;
     private final List<Item> allAvailableItems = new ArrayList<>();
+    private boolean hasLoadedOnce;
 
     private TextInputEditText editSearch;
     private ChipGroup chipGroupCategories;
@@ -77,6 +86,13 @@ public class BrowseItemsActivity extends AppCompatActivity {
         recyclerItems.setLayoutManager(new LinearLayoutManager(this));
         recyclerItems.setAdapter(adapter);
 
+        if (savedInstanceState != null) {
+            String restoredCategory = savedInstanceState.getString(STATE_SELECTED_CATEGORY);
+            if (restoredCategory != null && !restoredCategory.isEmpty()) {
+                selectedCategory = restoredCategory;
+            }
+        }
+
         setupCategoryChips();
         setupSearch();
 
@@ -100,6 +116,12 @@ public class BrowseItemsActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_SELECTED_CATEGORY, selectedCategory);
+    }
+
     private void setupCategoryChips() {
         LayoutInflater inflater = LayoutInflater.from(this);
         chipGroupCategories.removeAllViews();
@@ -109,7 +131,7 @@ public class BrowseItemsActivity extends AppCompatActivity {
             chip.setId(View.generateViewId());
             chip.setText(category);
             chip.setTag(category);
-            if (ItemConstants.CATEGORY_ALL.equals(category)) {
+            if (selectedCategory.equalsIgnoreCase(category)) {
                 chip.setChecked(true);
             }
             chipGroupCategories.addView(chip);
@@ -144,14 +166,27 @@ public class BrowseItemsActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {
             }
         });
+        editSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                editSearch.clearFocus();
+                InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.hideSoftInputFromWindow(editSearch.getWindowToken(), 0);
+                }
+                return true;
+            }
+            return false;
+        });
     }
 
     private void loadItems() {
-        progressBar.setVisibility(View.VISIBLE);
-        layoutEmpty.setVisibility(View.GONE);
-        layoutError.setVisibility(View.GONE);
-        textResultCount.setVisibility(View.GONE);
-        recyclerItems.setVisibility(View.GONE);
+        if (!hasLoadedOnce) {
+            progressBar.setVisibility(View.VISIBLE);
+            layoutEmpty.setVisibility(View.GONE);
+            layoutError.setVisibility(View.GONE);
+            textResultCount.setVisibility(View.GONE);
+            recyclerItems.setVisibility(View.GONE);
+        }
 
         repository.getAvailableItems(new ItemRepository.ItemsCallback() {
             @Override
@@ -159,7 +194,9 @@ public class BrowseItemsActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
+                hasLoadedOnce = true;
                 progressBar.setVisibility(View.GONE);
+                layoutError.setVisibility(View.GONE);
                 allAvailableItems.clear();
                 allAvailableItems.addAll(items);
                 applyFilters();
@@ -171,6 +208,14 @@ public class BrowseItemsActivity extends AppCompatActivity {
                     return;
                 }
                 progressBar.setVisibility(View.GONE);
+                if (hasLoadedOnce) {
+                    Toast.makeText(
+                            BrowseItemsActivity.this,
+                            getString(R.string.error_loading_items, message),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    return;
+                }
                 recyclerItems.setVisibility(View.GONE);
                 textResultCount.setVisibility(View.GONE);
                 layoutEmpty.setVisibility(View.GONE);

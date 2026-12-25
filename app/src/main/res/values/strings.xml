@@ -147,6 +147,7 @@
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
     <string name="action_mark_unavailable">Hide</string>
+    <string name="action_show">Show</string>
     <string name="action_mark_available">Make Available</string>
     <string name="action_cancel">Cancel</string>
     <string name="dialog_delete_title">Delete item?</string>

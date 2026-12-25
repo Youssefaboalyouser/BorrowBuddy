@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -116,7 +117,10 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void loadRecentItems() {
-        showLoading();
+        boolean hasExistingData = adapter.getItemCount() > 0;
+        if (!hasExistingData) {
+            showLoading();
+        }
         repository.getRecentAvailableItems(RECENT_ITEMS_LIMIT, new ItemRepository.ItemsCallback() {
             @Override
             public void onSuccess(List<Item> items) {
@@ -126,6 +130,7 @@ public class HomeActivity extends AppCompatActivity {
                 progressBar.setVisibility(View.GONE);
                 layoutError.setVisibility(View.GONE);
                 if (items.isEmpty()) {
+                    adapter.setItems(items);
                     recyclerRecentItems.setVisibility(View.GONE);
                     layoutEmpty.setVisibility(View.VISIBLE);
                 } else {
@@ -141,6 +146,14 @@ public class HomeActivity extends AppCompatActivity {
                     return;
                 }
                 progressBar.setVisibility(View.GONE);
+                if (hasExistingData) {
+                    Toast.makeText(
+                            HomeActivity.this,
+                            getString(R.string.error_loading_items, message),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    return;
+                }
                 recyclerRecentItems.setVisibility(View.GONE);
                 layoutEmpty.setVisibility(View.GONE);
                 layoutError.setVisibility(View.VISIBLE);

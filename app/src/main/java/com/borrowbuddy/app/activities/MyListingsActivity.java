@@ -29,6 +29,8 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
     private ItemRepository repository;
     private MyListingAdapter adapter;
     private String currentUserId;
+    private boolean hasLoadedOnce;
+    private boolean isActionInProgress;
 
     private TextView textCount;
     private RecyclerView recyclerMyListings;
@@ -77,11 +79,13 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
     }
 
     private void loadMyListings() {
-        progressBar.setVisibility(View.VISIBLE);
-        layoutEmpty.setVisibility(View.GONE);
-        layoutError.setVisibility(View.GONE);
-        recyclerMyListings.setVisibility(View.GONE);
-        textCount.setVisibility(View.GONE);
+        if (!hasLoadedOnce) {
+            progressBar.setVisibility(View.VISIBLE);
+            layoutEmpty.setVisibility(View.GONE);
+            layoutError.setVisibility(View.GONE);
+            recyclerMyListings.setVisibility(View.GONE);
+            textCount.setVisibility(View.GONE);
+        }
 
         repository.getMyItems(currentUserId, new ItemRepository.ItemsCallback() {
             @Override
@@ -89,8 +93,11 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
+                hasLoadedOnce = true;
                 progressBar.setVisibility(View.GONE);
+                layoutError.setVisibility(View.GONE);
                 if (items.isEmpty()) {
+                    adapter.setItems(items);
                     recyclerMyListings.setVisibility(View.GONE);
                     textCount.setVisibility(View.GONE);
                     layoutEmpty.setVisibility(View.VISIBLE);
@@ -112,6 +119,14 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
                     return;
                 }
                 progressBar.setVisibility(View.GONE);
+                if (hasLoadedOnce) {
+                    Toast.makeText(
+                            MyListingsActivity.this,
+                            getString(R.string.error_loading_items, message),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    return;
+                }
                 recyclerMyListings.setVisibility(View.GONE);
                 layoutEmpty.setVisibility(View.GONE);
                 textCount.setVisibility(View.GONE);
@@ -151,13 +166,14 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
 
     @Override
     public void onToggleAvailabilityClick(Item item) {
-        if (item == null || item.getItemId() == null) {
+        if (isActionInProgress || item == null || item.getItemId() == null) {
             return;
         }
         if (!ItemConstants.isOwner(item, currentUserId)) {
             Toast.makeText(this, R.string.error_not_owner, Toast.LENGTH_SHORT).show();
             return;
         }
+        isActionInProgress = true;
         String nextStatus = ItemConstants.isAvailable(item)
                 ? ItemConstants.AVAILABILITY_UNAVAILABLE
                 : ItemConstants.AVAILABILITY_AVAILABLE;
@@ -165,6 +181,7 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
         repository.updateAvailability(item.getItemId(), nextStatus, new ItemRepository.ActionCallback() {
             @Override
             public void onSuccess() {
+                isActionInProgress = false;
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
@@ -178,6 +195,7 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
 
             @Override
             public void onError(String message) {
+                isActionInProgress = false;
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
@@ -192,7 +210,7 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
 
     @Override
     public void onDeleteClick(Item item) {
-        if (item == null || item.getItemId() == null) {
+        if (isActionInProgress || item == null || item.getItemId() == null) {
             return;
         }
         if (!ItemConstants.isOwner(item, currentUserId)) {
@@ -208,9 +226,14 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
     }
 
     private void deleteItem(String itemId) {
+        if (isActionInProgress) {
+            return;
+        }
+        isActionInProgress = true;
         repository.deleteItem(itemId, new ItemRepository.ActionCallback() {
             @Override
             public void onSuccess() {
+                isActionInProgress = false;
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
@@ -220,6 +243,7 @@ public class MyListingsActivity extends AppCompatActivity implements MyListingAd
 
             @Override
             public void onError(String message) {
+                isActionInProgress = false;
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }

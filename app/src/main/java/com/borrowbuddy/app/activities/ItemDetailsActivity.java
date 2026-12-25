@@ -179,7 +179,12 @@ public class ItemDetailsActivity extends AppCompatActivity {
 
         textItemName.setText(name);
         textCategory.setText(category.isEmpty() ? getString(R.string.category_other) : category);
-        textCondition.setText(condition);
+        if (condition.isEmpty()) {
+            textCondition.setVisibility(View.GONE);
+        } else {
+            textCondition.setVisibility(View.VISIBLE);
+            textCondition.setText(condition);
+        }
         textListedDate.setText(getString(R.string.label_listed_on, ItemConstants.formatDate(item.getCreatedAt())));
         textDescription.setText(description);
 

@@ -25,7 +25,38 @@ service cloud.firestore {
 
     // TEMPORARY, so teammates are not blocked: any logged-in user can read and
     // write these. Tighten each one when its feature is finished.
-    match /items/{id}          { allow read, write: if signedIn(); }
+    match /items/{id} {
+      allow read: if signedIn();
+
+      // Only the signed-in owner can create a listing with the exact item schema.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(
+             ['name', 'description', 'category', 'condition',
+              'ownerId', 'imageUrl', 'availability', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+             ['name', 'description', 'category', 'condition',
+              'ownerId', 'imageUrl', 'availability', 'createdAt'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.availability in ['AVAILABLE', 'UNAVAILABLE']
+        && request.resource.data.name is string
+        && request.resource.data.description is string
+        && request.resource.data.category is string
+        && request.resource.data.condition is string
+        && request.resource.data.imageUrl is string
+        && request.resource.data.createdAt is number;
+
+      // Only the owner can update their item; ownerId and createdAt cannot be changed.
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name', 'description', 'category', 'condition',
+                       'imageUrl', 'availability'])
+        && request.resource.data.availability in ['AVAILABLE', 'UNAVAILABLE'];
+
+      // Only the owner can delete their item.
+      allow delete: if signedIn()
+        && resource.data.ownerId == request.auth.uid;
+    }
     match /borrowRequests/{id} { allow read, write: if signedIn(); }
     match /communities/{id}    { allow read, write: if signedIn(); }
     match /notifications/{id}  { allow read, write: if signedIn(); }

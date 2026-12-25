@@ -75,7 +75,7 @@ public class MyListingAdapter extends RecyclerView.Adapter<MyListingAdapter.List
                 context, available ? R.color.status_available_text : R.color.status_unavailable_text));
 
         holder.buttonToggleAvailability.setText(
-                available ? R.string.action_mark_unavailable : R.string.action_mark_available);
+                available ? R.string.action_mark_unavailable : R.string.action_show);
 
         ItemConstants.bindCategoryPlaceholder(context, holder.imageCategoryIcon, category);
 
