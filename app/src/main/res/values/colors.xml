@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#1E5AA8</color>
+    <color name="primary_light">#E8F0FC</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="background">#FFFFFF</color>
+    <color name="background">#F6F8FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EEF2F7</color>
+    <color name="outline">#D6DCE6</color>
+    <color name="text_primary">#1A1C1E</color>
     <color name="text_secondary">#5F6368</color>
     <color name="error">#B3261E</color>
+
+    <color name="status_available_bg">#E6F4EA</color>
+    <color name="status_available_text">#137333</color>
+    <color name="status_unavailable_bg">#FCE8E6</color>
+    <color name="status_unavailable_text">#A50E0E</color>
+    <color name="star_gold">#E37400</color>
+
+    <color name="cat_books_bg">#E8F0FE</color>
+    <color name="cat_books_fg">#1967D2</color>
+    <color name="cat_electronics_bg">#F3E8FD</color>
+    <color name="cat_electronics_fg">#7627BB</color>
+    <color name="cat_tools_bg">#FEF7E0</color>
+    <color name="cat_tools_fg">#B06000</color>
+    <color name="cat_sports_bg">#E6F4EA</color>
+    <color name="cat_sports_fg">#137333</color>
+    <color name="cat_accessories_bg">#FCE8E6</color>
+    <color name="cat_accessories_fg">#C5221F</color>
+    <color name="cat_other_bg">#EEF2F7</color>
+    <color name="cat_other_fg">#444746</color>
 </resources>

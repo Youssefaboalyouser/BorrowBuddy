@@ -22,5 +22,19 @@
         <activity android:name=".activities.LoginActivity" android:exported="false" />
         <activity android:name=".activities.SignUpActivity" android:exported="false" />
         <activity android:name=".activities.HomeActivity" android:exported="false" />
+        <activity
+            android:name=".activities.BrowseItemsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activities.ItemDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AddItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.MyListingsActivity"
+            android:exported="false" />
     </application>
 </manifest>

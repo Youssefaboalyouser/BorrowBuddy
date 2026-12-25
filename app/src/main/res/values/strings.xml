@@ -39,4 +39,118 @@
     <string name="home_welcome">Welcome, %1$s</string>
     <string name="home_profile_missing">You are logged in, but no profile was found for this account.</string>
     <string name="home_profile_error">You are logged in, but the profile could not be loaded: %1$s</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_requests">Requests</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_requests_soon">My Requests screen is coming soon</string>
+    <string name="nav_profile_soon">Profile screen is coming soon</string>
+
+    <!-- Home screen -->
+    <string name="home_greeting_default">Welcome back</string>
+    <string name="home_subtitle">Borrow and lend within your college</string>
+    <string name="home_recent_items">Recently Added</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_empty_title">No items yet</string>
+    <string name="home_empty_body">Be the first student to share an item with your college community.</string>
+    <string name="action_add_item">Add Item</string>
+    <string name="action_my_listings">My Listings</string>
+    <string name="action_browse_items">Browse</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+    <string name="action_logout">Logout</string>
+
+    <!-- Browse screen -->
+    <string name="browse_title">Browse Items</string>
+    <string name="browse_search_hint">Search items by name or description</string>
+    <string name="browse_empty_title">No matching items</string>
+    <string name="browse_empty_body">Try a different search or category filter.</string>
+    <string name="browse_count_single">1 available item</string>
+    <string name="browse_count_plural">%1$d available items</string>
+    <string name="category_all">All</string>
+
+    <!-- Fixed categories -->
+    <string name="category_books">Books</string>
+    <string name="category_electronics">Electronics</string>
+    <string name="category_tools">Tools &amp; Lab</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_accessories">Accessories</string>
+    <string name="category_other">Other</string>
+
+    <!-- Fixed conditions -->
+    <string name="condition_new">New</string>
+    <string name="condition_like_new">Like New</string>
+    <string name="condition_good">Good</string>
+    <string name="condition_fair">Fair</string>
+
+    <!-- Item status & common labels -->
+    <string name="status_available">AVAILABLE</string>
+    <string name="status_unavailable">UNAVAILABLE</string>
+    <string name="label_your_item">Your item</string>
+    <string name="label_category">Category</string>
+    <string name="label_condition">Condition</string>
+    <string name="label_description">Description</string>
+    <string name="label_listed_on">Listed on %1$s</string>
+    <string name="label_owner_section">Owner</string>
+    <string name="label_owner_loading">Loading owner details…</string>
+    <string name="label_owner_unknown">College Member</string>
+    <string name="label_owner_you">%1$s (You)</string>
+    <string name="label_rating_format">%.1f ★</string>
+    <string name="label_no_ratings">No ratings yet</string>
+    <string name="label_image_url_note">Image link saved. Preview uses a category placeholder for MVP.</string>
+    <string name="item_image_description">Item category illustration</string>
+
+    <!-- Item details screen -->
+    <string name="item_details_title">Item Details</string>
+    <string name="action_borrow_item">Borrow This Item</string>
+    <string name="action_currently_unavailable">Currently Unavailable</string>
+    <string name="borrow_screen_soon">Borrow Request screen will open here once connected (item: %1$s).</string>
+    <string name="owner_manage_hint">You listed this item. You can edit, hide, or delete it.</string>
+    <string name="item_not_found">This item is no longer available or was deleted.</string>
+    <string name="error_loading_items">Could not load items: %1$s</string>
+    <string name="error_loading_item">Could not load item details: %1$s</string>
+
+    <!-- Add / Edit item screen -->
+    <string name="add_item_title">Add Item</string>
+    <string name="edit_item_title">Edit Item</string>
+    <string name="hint_item_name">Item name</string>
+    <string name="hint_item_description">Description</string>
+    <string name="hint_item_category">Category</string>
+    <string name="hint_item_condition">Condition</string>
+    <string name="hint_item_image_url">Image URL (optional)</string>
+    <string name="helper_item_image_url">Optional. A category placeholder icon is shown if left empty.</string>
+    <string name="switch_available_label">Available for borrowing</string>
+    <string name="switch_available_helper">Turn off to temporarily hide this item from Browse.</string>
+    <string name="action_publish_item">List Item</string>
+    <string name="action_save_changes">Save Changes</string>
+    <string name="item_added_success">Item listed successfully</string>
+    <string name="item_updated_success">Item updated successfully</string>
+    <string name="item_deleted_success">Item deleted</string>
+    <string name="item_availability_updated">Availability updated to %1$s</string>
+    <string name="error_item_name_short">Enter at least 2 characters</string>
+    <string name="error_item_desc_short">Enter at least 5 characters</string>
+    <string name="error_item_url_invalid">Enter a valid http:// or https:// link, or leave empty</string>
+    <string name="error_not_signed_in">Please log in to continue</string>
+    <string name="error_not_owner">You can only edit or delete your own items</string>
+    <string name="error_save_item">Could not save item: %1$s</string>
+    <string name="error_delete_item">Could not delete item: %1$s</string>
+    <string name="error_update_availability">Could not update availability: %1$s</string>
+
+    <!-- My Listings screen -->
+    <string name="my_listings_title">My Listings</string>
+    <string name="my_listings_count_single">1 item listed</string>
+    <string name="my_listings_count_plural">%1$d items listed</string>
+    <string name="my_listings_empty_title">You have no listings yet</string>
+    <string name="my_listings_empty_body">Share books, electronics, or tools you are not using right now.</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_mark_unavailable">Hide</string>
+    <string name="action_mark_available">Make Available</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="dialog_delete_title">Delete item?</string>
+    <string name="dialog_delete_message">Are you sure you want to permanently remove \"%1$s\"?</string>
+    <string name="action_add_first_item">Add Your First Item</string>
+    <string name="placeholder_preview_label">Placeholder preview</string>
 </resources>
